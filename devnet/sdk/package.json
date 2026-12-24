@@ -1,0 +1,22 @@
+{
+  "name": "ckb-sorus",
+  "version": "0.1.0",
+  "description": "Badges, tickets and collections on CKB, with no CKB locked by whoever holds them",
+  "license": "MIT",
+  "author": "LusoCryptoLabs",
+  "homepage": "https://sorus.lusocryptolabs.com",
+  "repository": { "type": "git", "url": "git+https://github.com/LusoCryptoLabs/sorus.git", "directory": "devnet/sdk" },
+  "keywords": ["ckb", "nervos", "nft", "badge", "ticket", "sorus"],
+  "type": "module",
+  "exports": { ".": { "import": { "types": "./index.d.ts", "default": "./dist/index.js" }, "require": { "types": "./index.d.cts", "default": "./dist/index.cjs" } } },
+  "engines": { "node": ">=20" },
+  "types": "./index.d.ts",
+  "files": ["dist", "index.d.ts", "index.d.cts", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "esbuild index.mjs --bundle --format=esm --target=es2022 --outfile=dist/index.js --external:@ckb-ccc/core --external:@noble/* && esbuild index.mjs --bundle --format=cjs --target=es2022 --outfile=dist/index.cjs --external:@ckb-ccc/core",
+    "prepack": "npm run build && node -e \"require('fs').copyFileSync('../../LICENSE','LICENSE');require('fs').copyFileSync('index.d.ts','index.d.cts')\""
+  },
+  "peerDependencies": { "@ckb-ccc/core": "^1.25.1" },
+  "dependencies": { "@noble/curves": "^2.0.0", "@noble/hashes": "^1.8.0 || ^2.0.0" }
+}

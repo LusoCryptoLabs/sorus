@@ -1,0 +1,31 @@
+<!--{"title":"How it works","nav":"/how","script":"/idea.mjs","head":"#1f49d6","headink":"#ffffff"}-->
+<style>
+.play{--page:#1f49d6;--on:#fff;padding-top:clamp(22px,3vw,44px);display:grid;gap:clamp(24px,4vw,64px)}@media(min-width:940px){.play{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+#tree{display:block;align-self:start;width:100%;height:auto;overflow:visible}#tree .lf{cursor:pointer}#tree>path{fill:none;stroke:#ffffff70;stroke-width:3;transition:stroke .2s}#tree>path.hot{stroke:#ffd21f;stroke-width:6}#tree>text{font:600 15px var(--mono);fill:#fff}#tree .cell{fill:#ffd21f}
+#tree circle{fill:#fff}#tree circle.hot{fill:#ffd21f}
+.steps{list-style:none;padding:0;display:grid;gap:clamp(26px,3vw,44px);margin-top:36px}@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}.steps h3{margin:16px 0 6px;font-size:23px}
+.pic{border-radius:20px;overflow:hidden;aspect-ratio:1.35;display:grid;place-items:center;padding:20px}.pic svg{width:100%;height:100%}.pic pre{font:600 13px/1.55 var(--mono);white-space:pre-wrap;background:#fff;border-radius:12px;padding:14px 16px;width:min(100%,300px);transform:rotate(-2deg);box-shadow:0 8px 20px -6px #0006}
+.cmp{display:grid;gap:22px;margin-top:34px}.cmp i{display:block;height:46px;border-radius:9px;background:#14110f}.cmp .us i{background:none;border:3px dashed #14110f}.cmp p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-bottom:7px;font-weight:700}.cmp b{font-weight:900;font-stretch:115%}
+</style>
+<section class="band play">
+  <div><h1>A thousand stickers come down to 32 bytes.</h1><p class="lead">Each sticker becomes a hash, the hashes are joined two by two, and one is left at the end: the root. That is what the cell keeps. Touch a sticker to change it and see what happens to the root.</p><p id="tell" style="margin-top:18px;font-weight:750;min-height:3em" role="status"></p></div>
+  <svg id="tree" viewBox="0 0 760 560" role="group" aria-label="Stickers joined up to the cell"></svg>
+</section>
+<section class="band"><h2>From the organizer to you, and from you to anyone</h2><ol class="steps">
+  <li><div class="pic" style="background:#ff7a1f"><svg viewBox="0 0 300 220"><g fill="none" stroke="#14110f" stroke-width="5" stroke-dasharray="13 9"><rect x="24" y="24" width="76" height="76" rx="9"/><rect x="112" y="24" width="76" height="76" rx="9"/><rect x="200" y="24" width="76" height="76" rx="9"/><rect x="24" y="112" width="76" height="76" rx="9"/><rect x="200" y="112" width="76" height="76" rx="9"/></g><g id="put" transform="rotate(-7 150 150)"></g></svg></div><h3>The organizer sticks it</h3><p>They put your address and the content in a numbered place. They pay only the transaction fee, and you pay nothing.</p></li>
+  <li><div class="pic" style="background:#ff9fc6"><pre>CKB badge shard
+action: transfer
+number: 8
+seq: 0
+to: 428951f7…
+send before: 1797986448</pre></div><h3>You sign to move it</h3><p>To give it, sell it or burn it, your wallet signs and pays the network fee, about 0.002 CKB. If a passkey owns it, you sign this text and pay nothing: someone else sends it, pays the fee, and cannot change a letter.</p></li>
+  <li><div class="pic" style="background:#0b8f86"><svg viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 188H280" stroke="#fff" stroke-width="7"/><path d="M60 188V120M120 188V84M180 188V120M240 188V84" stroke="#fff" stroke-width="7" opacity=".45"/><circle cx="150" cy="96" r="66" fill="#ffd21f"/><path d="M118 98l23 24 44-50" stroke="#14110f" stroke-width="17"/></svg></div><h3>Two scripts confirm</h3><p>They were written apart, from the same rules, and every change has to pass both. We can still upgrade this testnet copy. The final form cannot be changed by anyone.</p></li></ol></section>
+<section class="band" style="--page:#ffd21f"><h2>What is locked for you to own one</h2><div class="cmp">
+  <div class="us"><p><span>Here</span><b>0 CKB</b></p><i style="width:46px"></i></div>
+  <div><p><span>CoTA, once per person</span><b>about 150 CKB</b></p><i style="width:64.6%"></i></div>
+  <div><p><span>A small Spore DOB, for each piece</span><b>about 232 CKB</b></p><i style="width:100%"></i></div></div>
+  <p class="lead">Our own study, December 2026, approximate. The CKB of CoTA and Spore is not spent, it stays locked. In return, each DOB has a cell of its own, and wallets and the explorer already show it. Today Spore is the safer choice for pieces of value.</p></section>
+<section class="band" id="who"><h2>Who makes this, and what others can see</h2><ol class="steps">
+  <li><h3>Who</h3><p>LusoCryptoLabs, from Portugal. Questions, or something on a sticker that should not be shown here: <a href="mailto:hello@lusocryptolabs.com">hello@lusocryptolabs.com</a>.</p></li>
+  <li><h3>What is public</h3><p>Who owns each sticker (an address, not a name), every sale and every gift, with the time. It is written on the chain for ever, and nobody can erase it, us included.</p></li>
+  <li><h3>What this site keeps</h3><p>No accounts, no cookies. The web server keeps its usual access log, with the address of your connection, for 14 days.</p></li></ol></section>

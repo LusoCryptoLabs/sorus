@@ -1,0 +1,74 @@
+{
+ "people": 1000,
+ "lanes": 8,
+ "steps": [
+  "1000 badges given: 32 transactions, over 1 blocks, at most 1000 in one block, 15 s",
+  "every person owns one, read from the chain alone",
+  "959 of 959 good transfers done, the last 34 s after everyone handed theirs over",
+  "41 bad ones refused:",
+  "  12 x a changed destination: refused, the signature is not for this action on this badge as it is now",
+  "  12 x signed by someone else: refused, whoever signed does not own the badge",
+  "  6 x a time that has passed: refused, its time has passed",
+  "  6 x a badge that does not exist: refused, there is no such badge",
+  "  2 x bad only for the scripts: refused, the scripts refuse it (code 43)",
+  "  3 x bad only for the scripts: refused, the scripts refuse it (code 37)",
+  "on the chain every badge is with the person its owner chose",
+  "and the badges of the bad intents did not move",
+  "the stranger's six updates went in as well",
+  "959 transfers in 41 transactions over 5 blocks, at most 587 in one block; waiting: half under 15 s",
+  "fees of the first gatherer: 0.01251367 CKB; times someone else got in first: 24",
+  "300 intents handed over again to another gatherer, 128 of them already sent by the one that stopped",
+  "five malformed intents answered one by one: lane is not a number that fits / number is not a number that fits / auth is not a signature / kind must be one of transfer, list, unlist, burn, export, swap / kind must b",
+  "each was done exactly once; the second gatherer says: {\"done, already on the chain, sent by another\":128,\"done\":172}"
+ ],
+ "issue": {
+  "blocks": {
+   "29271": 1000
+  },
+  "seconds": 15.228
+ },
+ "transfers": {
+  "transactions": 41,
+  "blocks": {
+   "29280": 587,
+   "29281": 356,
+   "29283": 8,
+   "29284": 8
+  },
+  "perTransaction": 32,
+  "waitSeconds": {
+   "median": 14.661,
+   "last": 33.635
+  },
+  "A": {
+   "transactions": 33,
+   "actions": 719,
+   "refusedByNode": 32,
+   "resyncs": 24,
+   "fees": 0.01251367
+  },
+  "Z": {
+   "transactions": 8,
+   "actions": 240,
+   "refusedByNode": 0,
+   "resyncs": 0,
+   "fees": 0.00734
+  },
+  "refusedWhy": {
+   "a changed destination: refused, the signature is not for this action on this badge as it is now": 12,
+   "signed by someone else: refused, whoever signed does not own the badge": 12,
+   "a time that has passed: refused, its time has passed": 6,
+   "a badge that does not exist: refused, there is no such badge": 6,
+   "bad only for the scripts: refused, the scripts refuse it (code 43)": 2,
+   "bad only for the scripts: refused, the scripts refuse it (code 37)": 3
+  }
+ },
+ "takeover": {
+  "intents": 300,
+  "sentBefore": 128,
+  "how": {
+   "done, already on the chain, sent by another": 128,
+   "done": 172
+  }
+ }
+}

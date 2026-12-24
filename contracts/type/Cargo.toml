@@ -1,0 +1,30 @@
+# Badge shard: the type script of the shard cell (SPEC.md).
+[package]
+name = "badge-shard"
+version = "0.3.0"
+edition = "2021"
+
+[[bin]]
+name = "badge-shard"
+path = "src/main.rs"
+
+[dependencies]
+ckb-std = { version = "0.16", features = ["type-id"] }
+blake2b-ref = { version = "0.3", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+sparse-merkle-tree = { git = "https://github.com/nervosnetwork/sparse-merkle-tree", rev = "e755dd11f8fa3934fd0c6e2604713a99a24797f5", default-features = false, features = ["with-blake2b-ref"] }
+
+[features]
+# Testnet build: the scripts are referenced by type id, so their code can be replaced in place.
+# The default build accepts only data2: fixed code.
+upgradable = []
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+codegen-units = 1
+overflow-checks = true
+strip = true
+
+[workspace]

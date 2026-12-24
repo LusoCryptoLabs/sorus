@@ -1,0 +1,186 @@
+{
+ "sent": [
+  {
+   "name": "create the four events",
+   "tx": "0xceb6bc3ccb994879bc64640c0b1423873aa05b726339841d197a9fc6a2116d28",
+   "cycles": 7249336,
+   "bytes": 1638,
+   "feeCKB": 0.0003276
+  },
+  {
+   "name": "issue: the badges of the first shard to the same owners, and the trial ones",
+   "tx": "0x66b273548a6653e91bb3e2acc36f6e82d15482bb2c028ea4ab70f09f9814d039",
+   "cycles": 19916432,
+   "bytes": 2740,
+   "feeCKB": 0.000548
+  },
+  {
+   "name": "a key and a passkey with no CKB swap badges, sent by the bot",
+   "tx": "0xabddfb6ba8320f28fd04c71735587425d7738ab313bb6695b906f706525cbdb2",
+   "cycles": 20996739,
+   "bytes": 2202,
+   "feeCKB": 0.0004404
+  },
+  {
+   "name": "the passkey gives number 1 and the key number 2 to the bot, each with a time limit",
+   "tx": "0x25850106bc92eff02a974df715ea152b35cbcd5f8a9f0264c30a3be10dfa8b5d",
+   "cycles": 20937327,
+   "bytes": 2265,
+   "feeCKB": 0.000453
+  },
+  {
+   "name": "burn two, as in the first shard",
+   "tx": "0x903eef848feb4709cb6f38e29e1ae07738c4044ca532f5c5096073a336e14b49",
+   "cycles": 4700841,
+   "bytes": 1376,
+   "feeCKB": 0.0002752
+  },
+  {
+   "name": "anyone mints Pebbles 3 for 100 CKB",
+   "tx": "0xd8c89fb7d0ca3ff14dd79daf71c0c4fe72b28af32b55221298fd61dc72eec1de",
+   "cycles": 5108637,
+   "bytes": 1730,
+   "feeCKB": 0.000346
+  },
+  {
+   "name": "list Gravuras 1 to one buyer, at a price that falls",
+   "tx": "0x3de983bb44752506ce499528c85d498b3297f973b6cca4842e5947208ad13cf2",
+   "cycles": 3494867,
+   "bytes": 1339,
+   "feeCKB": 0.0002678
+  },
+  {
+   "name": "the named buyer pays the seller and the royalty",
+   "tx": "0x2bddb047c89846d8b256666616829a839c23e693b04b4295f138c6fcade482a1",
+   "cycles": 4816967,
+   "bytes": 1955,
+   "feeCKB": 0.000391
+  },
+  {
+   "name": "one on sale for whoever wants it",
+   "tx": "0x17bcbe786b6519c8ba5749e9644bdd0e50e47abf9354530cccc6f9da12a8cf12",
+   "cycles": 3365648,
+   "bytes": 1273,
+   "feeCKB": 0.0002546
+  },
+  {
+   "name": "an event with every power, whose issuer is the bot",
+   "tx": "0x1bde37acb0640a17a8770c983fd7c53bbaa05483b6eb3062ec97e1e76aff0851",
+   "cycles": 3300548,
+   "bytes": 1151,
+   "feeCKB": 0.0002302
+  },
+  {
+   "name": "the issuer gives two badges to a key",
+   "tx": "0x8bf16be4e32340222ae7026c64dbb50442c09458eddc723b018745e237660910",
+   "cycles": 6272204,
+   "bytes": 1548,
+   "feeCKB": 0.0003096
+  },
+  {
+   "name": "the bot claims number 3 for a passkey that has no cell",
+   "tx": "0x5dc52f7de8e62308ffb5bc43faa8cf0ef3b0592b08b6f1d93c24d1dc8b9d44a8",
+   "cycles": 4607474,
+   "bytes": 1376,
+   "feeCKB": 0.0002752
+  },
+  {
+   "name": "the organizer revokes number 2",
+   "tx": "0x66a9aa19ca7564c5394e249477f76b92bc9c77d986cc2ec9bcd1dc187787e4fa",
+   "cycles": 4663853,
+   "bytes": 1452,
+   "feeCKB": 0.0002904
+  },
+  {
+   "name": "the organizer gives number 1 another owner and content",
+   "tx": "0x7f171bd2c5d67910a1c9433bc77566552dadf7a508691940bbe670b0805abc73",
+   "cycles": 4543578,
+   "bytes": 1545,
+   "feeCKB": 0.000309
+  },
+  {
+   "name": "the event is handed over to the bot",
+   "tx": "0xb1a8caac87b0b7213030e7a948194f3bac490fac3b17a6e095e6e9015bc3d07f",
+   "cycles": 3155053,
+   "bytes": 1457,
+   "feeCKB": 0.0002914
+  },
+  {
+   "name": "the new organizer amends",
+   "tx": "0xd3b5f97dcbf2601c46020ca633a11f0fccc3b3660705832cfcd8731161c0bab9",
+   "cycles": 4567982,
+   "bytes": 1545,
+   "feeCKB": 0.000309
+  }
+ ],
+ "refused": [
+  {
+   "name": "a bound badge given away",
+   "code": 45
+  },
+  {
+   "name": "a content that is not in the collection",
+   "code": 34
+  },
+  {
+   "name": "someone else moves the badge of a key",
+   "code": 21
+  },
+  {
+   "name": "a text whose time has passed",
+   "code": 44
+  },
+  {
+   "name": "a text with a time and no block to hold it against",
+   "code": 48
+  },
+  {
+   "name": "a swap with one signature",
+   "code": 21
+  },
+  {
+   "name": "a burned badge moves",
+   "code": 21
+  },
+  {
+   "name": "a mint 1 shannon short",
+   "code": 27
+  },
+  {
+   "name": "a buyer who is not the one named",
+   "code": 47
+  },
+  {
+   "name": "the seller 1 shannon short",
+   "code": 27
+  },
+  {
+   "name": "the royalty 1 shannon short",
+   "code": 27
+  },
+  {
+   "name": "the issuer revokes",
+   "code": 58
+  },
+  {
+   "name": "a badge of an event without that power revoked",
+   "code": 59
+  },
+  {
+   "name": "its owner moves it after that",
+   "code": 21
+  },
+  {
+   "name": "a hand over that shows no cell of the new organizer",
+   "code": 27
+  },
+  {
+   "name": "the first organizer amends after that",
+   "code": 58
+  }
+ ],
+ "sale": [
+  1797980598,
+  1797982998
+ ]
+}

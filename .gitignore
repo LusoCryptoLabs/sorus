@@ -1,0 +1,12 @@
+target/
+node_modules/
+devnet/sys-devnet.json
+devnet/app/relay.log
+target-upg/
+__pycache__/
+devnet/app/locks.json
+devnet/examples/testnet.key
+devnet/sdk/dist/
+devnet/sdk/LICENSE
+*.tgz
+devnet/sdk/index.d.cts

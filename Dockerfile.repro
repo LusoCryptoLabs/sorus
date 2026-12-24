@@ -1,0 +1,20 @@
+# Rebuilds the four binaries from this tree and compares them with the ones in bin/.
+# Ubuntu 24.04, its riscv64-unknown-elf-gcc 13.2.0, Rust as rust-toolchain.toml pins, every
+# crate from Cargo.lock. Run through scripts/repro.sh.
+FROM ubuntu:24.04
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git make gcc libc6-dev \
+      gcc-riscv64-unknown-elf=13.2.0-11ubuntu1+12 \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -sSf -o /tmp/rustup.sh https://sh.rustup.rs \
+ && sh /tmp/rustup.sh -y --profile minimal --default-toolchain 1.99.1 --target riscv64imac-unknown-none-elf
+ENV PATH=/root/.cargo/bin:$PATH
+WORKDIR /src
+COPY rust-toolchain.toml ./
+COPY contracts/type contracts/type
+COPY contracts/guard contracts/guard
+RUN cd contracts/type && cargo fetch --locked && cd ../guard && cargo fetch --locked
+COPY Makefile checksums.txt ./
+COPY bin bin
+RUN make build build-upgradable
+CMD ["sh", "-c", "sha256sum -c checksums.txt && make -s same"]

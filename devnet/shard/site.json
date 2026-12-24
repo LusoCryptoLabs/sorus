@@ -1,0 +1,12 @@
+{
+ "organizer": {
+  "codeHash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+  "hashType": "type",
+  "args": "0xd1fe7f911b88775a68fdfa745a99f10e08ab70f7"
+ },
+ "buyer": {
+  "codeHash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+  "hashType": "type",
+  "args": "0x5e0ab9610b999a32c0fde26f99eebf6827950425"
+ }
+}

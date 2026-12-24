@@ -1,0 +1,15 @@
+# CKB-VM tests for the shard. Build both scripts first (make build).
+[package]
+name = "badge-shard-tests"
+version = "0.0.0"
+edition = "2021"
+
+[dev-dependencies]
+ckb-testtool = "0.13"
+blake2b-ref = "0.3"
+p256 = { version = "0.13", features = ["ecdsa"] }
+sha2 = "0.10"
+serde_json = "1"
+sparse-merkle-tree = { git = "https://github.com/nervosnetwork/sparse-merkle-tree", rev = "e755dd11f8fa3934fd0c6e2604713a99a24797f5", default-features = false, features = ["std", "with-blake2b-ref"] }
+
+[workspace]

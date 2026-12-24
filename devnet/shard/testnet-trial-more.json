@@ -1,0 +1,161 @@
+{
+ "sent": [
+  {
+   "name": "issue Gravuras 2 to a wallet",
+   "tx": "0x4f0197f98ca5efbc2b6072e18b37d3720617513ad7e2629ec369a2a7e60a5bcf",
+   "cycles": 5152600,
+   "bytes": 1675,
+   "feeCKB": 0.000335
+  },
+  {
+   "name": "put it on sale for CKB",
+   "tx": "0x84c50d4d631105197960e1d693407f2e5f116897eacb138290ffc3e397ae5b93",
+   "cycles": 3655915,
+   "bytes": 1471,
+   "feeCKB": 0.0002942
+  },
+  {
+   "name": "take it off sale",
+   "tx": "0x84a030a31a91a68fe91ca7fe33ea7ebc854996d2e181097ee01fdfab5b30fba3",
+   "cycles": 3592828,
+   "bytes": 1327,
+   "feeCKB": 0.0002654
+  },
+  {
+   "name": "put it on sale for 600 of a token",
+   "tx": "0x7e00ca0fd9fb91e1e6f047c7381895ea6219d4ea543e39305b2bf13f3c928406",
+   "cycles": 3654550,
+   "bytes": 1471,
+   "feeCKB": 0.0002942
+  },
+  {
+   "name": "bought for 600 of the token: 570 to the seller, 30 to the organizer",
+   "tx": "0x19797c8d7ab10209bbf3de3f9e6c83448462b269ea6a9ce70d7876b0a6e9f203",
+   "cycles": 5160477,
+   "bytes": 2614,
+   "feeCKB": 0.0005228
+  },
+  {
+   "name": "an event that will move",
+   "tx": "0x535301e9cae824e89425d2548b37623538783e14f74566bac881d7c95d0c4ee4",
+   "cycles": 3378603,
+   "bytes": 1188,
+   "feeCKB": 0.0002376
+  },
+  {
+   "name": "its badges, to a key and a passkey",
+   "tx": "0xbee3cff27c62f55ccfa181af657ac7728b29ba5c0d0cbb67e09d01874e27fdf2",
+   "cycles": 6110448,
+   "bytes": 1480,
+   "feeCKB": 0.000296
+  },
+  {
+   "name": "the organizer sends the event out, and both owners sign for their badges",
+   "tx": "0x57173a02d5fafc3ce755b418f97be222696d98b85e00f7bbb9e39797c3078c71",
+   "cycles": 22088488,
+   "bytes": 2418,
+   "feeCKB": 0.0004836
+  },
+  {
+   "name": "the organizer brings the event in",
+   "tx": "0xd285f4bc6de3ad1cebf06ae6d81d862fd87b9300653d2d4dde75527eccbcfd11",
+   "cycles": 3983962,
+   "bytes": 1319,
+   "feeCKB": 0.0002638
+  },
+  {
+   "name": "badge 1 arrives, sent by anyone",
+   "tx": "0xc2abb26546bbe8690d1367223ca8e5ae13264eb3ef7319bbc6c30cfb638603ef",
+   "cycles": 4983359,
+   "bytes": 1324,
+   "feeCKB": 0.0002648
+  },
+  {
+   "name": "badge 2 arrives",
+   "tx": "0x682168fed477d5f595397d88842ce1fd919a43f0a65f856e204691ec062772e1",
+   "cycles": 5245627,
+   "bytes": 1458,
+   "feeCKB": 0.0002916
+  },
+  {
+   "name": "the key gives its badge in the new shard",
+   "tx": "0xd62c7baa052207ed2b391fbc5ca82f71c14a6da3e55bc397e6d83d7e3eb0d539",
+   "cycles": 5988958,
+   "bytes": 1186,
+   "feeCKB": 0.0002372
+  }
+ ],
+ "refused": [
+  {
+   "name": "the seller 1 token short",
+   "code": 27
+  },
+  {
+   "name": "the royalty 1 token short",
+   "code": 27
+  },
+  {
+   "name": "paid in another token",
+   "code": 27
+  },
+  {
+   "name": "an event that did not leave its shard",
+   "code": 49
+  },
+  {
+   "name": "a badge that left is given away in the old shard",
+   "code": 21
+  },
+  {
+   "name": "someone else brings the event in",
+   "code": 49
+  },
+  {
+   "name": "a badge claimed by someone else",
+   "code": 49
+  },
+  {
+   "name": "the same badge arrives twice",
+   "code": 21
+  }
+ ],
+ "shard T": {
+  "tx": "0x0079197781916d7ffe81bb9f7ba933c9d2f952736abb51d7a7274ed1d41cfbf3",
+  "type": {
+   "codeHash": "0x64aa3b51a744dde7749b0eb51d3eb25daaabb5a022a5dc92faa3b99b79b172d8",
+   "hashType": "type",
+   "args": "0x23eab8aac14bcbfa4a0df41c7ebe1d7b2d1c4ca25fe888775a647b29c8b5245fef52405f91f868ffd1816513e378f50f070cb87a450b1402431a01f229a4edb0"
+  }
+ },
+ "token": {
+  "tx": "0x77ee646a38c40b374a9bd1442f124a16711ffd08d5e8b12f952cede4199307c0",
+  "type": {
+   "codeHash": "0x25c29dc317811a6f6f3985a7a9ebc4838bd388d19d0feeecf0bcd60f6c0975bb",
+   "hashType": "type",
+   "args": "0xe769477738dd7dbc75d5c741870c5c22d2d9ab59ed0059629cf70ed721a709fd"
+  }
+ },
+ "another token": {
+  "tx": "0x6cfba2c2897063794930707246cbf02efdd3c330226fd951794d7e43fde76190",
+  "type": {
+   "codeHash": "0x25c29dc317811a6f6f3985a7a9ebc4838bd388d19d0feeecf0bcd60f6c0975bb",
+   "hashType": "type",
+   "args": "0x428951f7dbe3c4e5792b164dbd708b42cd41c5b077c415204367773ec364a916"
+  }
+ },
+ "shard U": {
+  "tx": "0x655141be696ad97d59d783c45a3ab16c4d9e0271d968d9757f7622298dd2292b",
+  "type": {
+   "codeHash": "0x64aa3b51a744dde7749b0eb51d3eb25daaabb5a022a5dc92faa3b99b79b172d8",
+   "hashType": "type",
+   "args": "0x460590967b2cd9636ce5b6f616df35c45ff5efd61997934697025095eddb2f65ef52405f91f868ffd1816513e378f50f070cb87a450b1402431a01f229a4edb0"
+  }
+ },
+ "gathered": {
+  "people": 60,
+  "transactions": 2,
+  "seconds": 37,
+  "feesCKB": 0.00149542,
+  "issueTransactions": 2
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "network": "testnet",
+ "version": 3,
+ "upgradable": true,
+ "type": {
+  "txHash": "0x13a7127bb060870fae2fe975fa1a015042f1729853902be06ba3594f77915265",
+  "typeId": "0xea3db5f2748f8f53da3e6ba3d81307787eff18b0e576fe99d04222901575c3d9",
+  "codeHash": "0x64aa3b51a744dde7749b0eb51d3eb25daaabb5a022a5dc92faa3b99b79b172d8",
+  "dataHash": "0xcef9ca5fa20ab0ca84dd656e1c67ab501ed414ec5f4c11a07f9c82f19fd5870e",
+  "cellCKB": "84918"
+ },
+ "guard": {
+  "txHash": "0xa32f9c3898280a5a80bfcd7afbc3fd94ac08fd5fdf1d4dbd93122c277bda2b9f",
+  "typeId": "0x7336947eb163eb7a64f7b81fd2b88b331bd8750bff1aef13d11feb83ed786cc5",
+  "codeHash": "0xef52405f91f868ffd1816513e378f50f070cb87a450b1402431a01f229a4edb0",
+  "dataHash": "0x044f7ae1f375fa887751dc465b091c35edf5e23fefe6cd9d77c2b17150a5d0b9",
+  "cellCKB": "77478"
+ },
+ "deps": [
+  {
+   "outPoint": {
+    "txHash": "0x13a7127bb060870fae2fe975fa1a015042f1729853902be06ba3594f77915265",
+    "index": 0
+   },
+   "depType": "code"
+  },
+  {
+   "outPoint": {
+    "txHash": "0xa32f9c3898280a5a80bfcd7afbc3fd94ac08fd5fdf1d4dbd93122c277bda2b9f",
+    "index": 0
+   },
+   "depType": "code"
+  },
+  {
+   "outPoint": {
+    "txHash": "0x12c569a258dd9c5bd99f632bb8314b1263b90921ba31496467580d6b79dd14a7",
+    "index": 0
+   },
+   "depType": "code"
+  },
+  {
+   "outPoint": {
+    "txHash": "0x98df7ead4a08964a086d07fe04ee93a2fb91670616e1b42ae9f405db358d3586",
+    "index": 1
+   },
+   "depType": "code"
+  }
+ ],
+ "createTx": "0xad435a4b49481a673a6b32e92a46e6a3cc5426dfadf3bd323258b9228d721d29",
+ "shard": {
+  "codeHash": "0x64aa3b51a744dde7749b0eb51d3eb25daaabb5a022a5dc92faa3b99b79b172d8",
+  "hashType": "type",
+  "args": "0x8d287fa72236e31a8f3bdbf93fe7a247b8cccca9dce2dde8e28cfc75b20cff05ef52405f91f868ffd1816513e378f50f070cb87a450b1402431a01f229a4edb0"
+ },
+ "shardCellCKB": "172"
+}

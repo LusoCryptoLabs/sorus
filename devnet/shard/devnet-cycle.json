@@ -1,0 +1,123 @@
+{
+ "steps": [
+  "shard cell: 172 CKB; code cells: type 84853, guard 77413 CKB",
+  "create two events, one with a 5% royalty and one bound: 1169 bytes, 0.00001169 CKB, 4.5M cycles",
+  "issue to people, a key and a passkey: 1679 bytes, 0.00001679 CKB, 10.7M cycles",
+  "a bound badge given away: refused 45",
+  "a text whose time has passed: refused 44",
+  "the same without the header: refused 48",
+  "a text still in time, with no CKB of its owner: 1317 bytes, 0.00001317 CKB, 6.1M cycles",
+  "ana gives it back: 1192 bytes, 0.00001192 CKB, 3.3M cycles",
+  "a swap with only one signature: refused 21",
+  "a swap between a key and a passkey: 2002 bytes, 0.00002002 CKB, 20.6M cycles",
+  "ana lists for joao only: 1304 bytes, 0.00001304 CKB, 3.3M cycles",
+  "maria tries to buy it: refused 47",
+  "joao buys without the royalty: refused 27",
+  "joao buys, 95% to ana and 5% to the organizer: 1798 bytes, 0.00001798 CKB, 4.4M cycles",
+  "ana lists number 4 with a price that falls: 1372 bytes, 0.00001372 CKB, 3.5M cycles",
+  "the falling price, 1 shannon short: refused 27",
+  "the falling price at its floor (2000 CKB): 1854 bytes, 0.00001854 CKB, 4.6M cycles",
+  "an open event with every power, whose issuer is ana: 1160 bytes, 0.0000116 CKB, 3.4M cycles",
+  "maria issues in it: refused 58",
+  "ana issues in it: 1381 bytes, 0.00001381 CKB, 5.9M cycles",
+  "maria claims number 3 for a passkey that has no cell: 1378 bytes, 0.00001378 CKB, 4.7M cycles",
+  "the passkey gives it to joao, sent by maria: 1792 bytes, 0.00001792 CKB, 16.5M cycles",
+  "the issuer revokes: refused 58",
+  "the organizer revokes a badge whose event gave no such power: refused 59",
+  "the organizer revokes number 2: 1448 bytes, 0.00001448 CKB, 4.5M cycles",
+  "its owner moves it after that: refused 21",
+  "the organizer gives number 1 another owner and content: 1481 bytes, 0.00001481 CKB, 4.5M cycles",
+  "a text the old owner signed before: refused 21",
+  "joao moves it on: 1095 bytes, 0.00001095 CKB, 3.2M cycles",
+  "a hand over that shows no cell of maria: refused 27",
+  "the event is handed over to maria: 1415 bytes, 0.00001415 CKB, 3.2M cycles",
+  "the first organizer amends after that: refused 58",
+  "the first issuer issues after that: refused 58",
+  "maria amends: 1481 bytes, 0.00001481 CKB, 4.6M cycles",
+  "joao lists number 4: 1339 bytes, 0.00001339 CKB, 3.4M cycles",
+  "maria pays for it and the passkey receives it: 2033 bytes, 0.00002033 CKB, 4.8M cycles",
+  "joao lists number 1 for 600 of a token: 1271 bytes, 0.00001271 CKB, 3.3M cycles",
+  "paid 1 token short: refused 27",
+  "paid in the token, with the royalty in the token: 2282 bytes, 0.00002282 CKB, 4.5M cycles",
+  "the organizer exports the event: 1238 bytes, 0.00001238 CKB, 3.2M cycles",
+  "joao exports number 1: 1159 bytes, 0.00001159 CKB, 3.2M cycles",
+  "someone else imports the event: refused 49",
+  "the organizer imports it in the new shard: 1286 bytes, 0.00001286 CKB, 4.0M cycles",
+  "the badge claimed by another: refused 49",
+  "the badge arrives, sent by maria: 1425 bytes, 0.00001425 CKB, 5.1M cycles",
+  "joao moves it in the new shard: 1029 bytes, 0.00001029 CKB, 3.1M cycles",
+  "study: an event: 978 bytes, 0.00000978 CKB, 3.1M cycles",
+  "study: 32 badges: 3344 bytes, 0.00003344 CKB, 44.8M cycles",
+  "ten people alone on one cell: 1 got in, the others: PoolRejectedRBF",
+  "31 signed transfers gathered in one transaction: 8344 bytes, 0.00008344 CKB, 128.6M cycles",
+  "12 updates in a row without waiting: 384 badges, updates per block {\"2073\":12}, heat 12",
+  "8 lanes: 256 signed transfers, per block {\"2148\":256}, 1376 CKB in cells",
+  "study: an event for pictures: 978 bytes, 0.00000978 CKB, 3.1M cycles",
+  "a badge with a picture of 5 KB inside its transaction: 6298 bytes, 0.00006494 CKB, 4.4M cycles",
+  "  read back from the chain and it is the one hashed in the badge",
+  "a badge with a picture of 50 KB inside its transaction: 52468 bytes, 0.0005266 CKB, 6.3M cycles",
+  "  read back from the chain and it is the one hashed in the badge",
+  "a badge with a picture of 200 KB inside its transaction: 206155 bytes, 0.00206327 CKB, 12.2M cycles",
+  "  read back from the chain and it is the one hashed in the badge",
+  "a badge with a picture of 450 KB inside its transaction: 462512 bytes, 0.00462652 CKB, 22.3M cycles",
+  "  read back from the chain and it is the one hashed in the badge",
+  "a picture of 520 KB, over the size a node takes: refused SizeLimit"
+ ],
+ "study": {
+  "many": {
+   "alone": {
+    "sent": 10,
+    "accepted": 1,
+    "others": "PoolRejectedRBF"
+   },
+   "gathered": {
+    "moves": 31,
+    "bytes": 8344,
+    "fee": 0.00008344,
+    "Mcycles": 128.554354
+   },
+   "chained": {
+    "updates": 12,
+    "badges": 384,
+    "blocks": {
+     "2073": 12
+    },
+    "heat": 12
+   },
+   "lanes": {
+    "lanes": 8,
+    "moves": 256,
+    "blocks": {
+     "2148": 256
+    },
+    "ckb": 1376
+   }
+  },
+  "pictures": [
+   {
+    "kb": 5,
+    "bytes": 6298,
+    "fee": 0.00006494
+   },
+   {
+    "kb": 50,
+    "bytes": 52468,
+    "fee": 0.0005266
+   },
+   {
+    "kb": 200,
+    "bytes": 206155,
+    "fee": 0.00206327
+   },
+   {
+    "kb": 450,
+    "bytes": 462512,
+    "fee": 0.00462652
+   }
+  ]
+ },
+ "codeCKB": {
+  "type": "84853",
+  "guard": "77413"
+ }
+}

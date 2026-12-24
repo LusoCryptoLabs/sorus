@@ -1,0 +1,22 @@
+{
+  "name": "devnet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@ckb-ccc/connector": "^2.4.3",
+    "@ckb-ccc/core": "^1.25.1",
+    "@ckb-ccc/spore": "^1.6.19",
+    "cellula-sdk": "^0.3.22",
+    "esbuild": "^0.28.2",
+    "three": "^0.186.0"
+  }
+}

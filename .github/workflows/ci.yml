@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: the RISC-V C compiler
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-riscv64-unknown-elf
+      - name: the reference binaries, both forms, and the vectors
+        run: make test-reference
+      - name: this tree's build, both scripts, each alone and the guard's tests
+        run: make test
+      - name: the testnet form
+        run: make test-upgradable
+
+  javascript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd devnet && npm ci --no-audit --no-fund
+      - name: the reader and the site
+        run: cd devnet && node --test reader/reader.test.mjs app/gate.test.mjs app/year.test.mjs
+      - name: the package builds
+        run: cd devnet && export PATH="$PWD/node_modules/.bin:$PATH" && cd sdk && npm pack
+
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd devnet && npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium
+      - name: the tree against the Rust library
+        run: |
+          cargo build --release --locked --manifest-path tools/smt-tool/Cargo.toml
+          cd devnet && SMT_TOOL="$PWD/../tools/smt-tool/target/release/smt-tool" node --test shard/smt.test.mjs app/prove.test.mjs app/verify.test.mjs
+      - name: a node of its own
+        run: |
+          npm install -g --no-audit --no-fund @offckb/cli@0.4.6
+          nohup offckb node > /tmp/node.log 2>&1 &
+          for i in $(seq 60); do curl -sf -H 'content-type: application/json' -d '{"id":1,"jsonrpc":"2.0","method":"get_tip_block_number","params":[]}' http://127.0.0.1:8114 && exit 0; sleep 2; done
+          cat /tmp/node.log; exit 1
+      - name: every call of the package
+        run: cd devnet && node --test sdk/local.test.mjs
+      - name: the gatherer, and a collection over several shards
+        run: cd devnet && node --test sdk/crowd.test.mjs
+      - name: the guide, as written
+        run: cd devnet && node --test sdk/guide.test.mjs
+      - name: the event example
+        run: cd devnet && node --test examples/event.test.mjs

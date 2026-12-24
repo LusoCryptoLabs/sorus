@@ -1,0 +1,4 @@
+49b09270173c97d37c8c33aa45ebffdb544c94cef12e70bf3df71cf2421461bd  bin/final/badge-guard
+e525b51b9285641104e64b6281fffa789c5db91f774daa4212bb95b9c76d5d20  bin/final/badge-shard
+a9e31273637591376c6e3b1f636f2032fe6366f40981cab12cbfcf9335b15397  bin/upgradable/badge-guard
+e42d6fe07be3a230b4c617a43b12033b290326c884711df558b1f4e8a71ae726  bin/upgradable/badge-shard
