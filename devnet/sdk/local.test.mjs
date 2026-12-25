@@ -45,6 +45,8 @@ test('an owner with no CKB: a passkey and a plain key sign, somebody else sends'
   await assert.rejects(sorus.carry(relay, t, other.sign(t.text)).build(), /does not own/)
   await assert.rejects(sorus.carry(relay, { ...t, to: await mine(relay) }, k.sign(t.text)).check(), /error code 43 /) // the carrier changed who receives it
   await sorus.carry(relay, t, k.sign(t.text)).send(); assert.equal((await sorus.badge(id, 3)).owner, await mine(ana))
+  const early = await sorus.text('burn', id, 4), bare = new Sorus({ client, shard: type, deps: deps.filter((_, i) => i !== 2) }) // no ckb-auth: the node answers with a refusal, not a lost connection
+  await assert.rejects(bare.carry(relay, early, { publicKey: pub, signature: (await plain.signMessage(early.text)).signature }).send(), { code: 'script', script: 36 })
   const u = await sorus.text('burn', id, 4), { signature } = await plain.signMessage(u.text)
   await sorus.carry(relay, u, { publicKey: pub, signature }).send(); assert.equal((await sorus.badge(id, 4)).state, 'burned'); await assert.rejects(sorus.text('burn', id, 4), /burned/)
 })
