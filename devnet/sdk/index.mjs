@@ -306,8 +306,8 @@ class Draft {
       if (b.toll > most) no('toll', `the shard is crowded and asks a toll of ${ccc.fixedPointToString(b.toll)} CKB now, above maxToll`, { toll: b.toll })
       const mine = b.tx.hash(), at = b.tx.inputs[0].previousOutput
       try { hash = await this.signer.sendTransaction(b.tx) } catch (e) {
-        // a node may have taken it, and its answer was lost on the way
-        const lost = NET.test(e.message) && !LOST.test(e.message)
+        // a node may have taken it, and its answer was lost on the way. A refusal by the scripts is an answer, and its text links to nervosnetwork
+        const lost = NET.test(e.message) && !LOST.test(e.message) && explain(e, deps).code === 'node'
         for (let n = 0; !hash && n < (lost ? 8 : 1); n++) { if (n) await pause(2000); if (await known(mine)) hash = mine }
         if (!hash && lost) no('pending', 'the connection fell while it was being sent, and nobody can say yet whether it went: look at `hash` before trying again', { hash: mine, cause: e })
         if (!hash) { const x = explain(e, deps); if (!LOST.test(e.message) || x.code === 'outdated') throw unsigned(e, x); why = e; continue }
