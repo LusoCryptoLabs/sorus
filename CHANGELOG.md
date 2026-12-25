@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 A transaction the scripts refuse when it is sent now says so, with its code. Until now the error said
 the connection had fallen.
