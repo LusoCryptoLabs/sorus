@@ -81,7 +81,7 @@ test('over HTTP, and an app that asks several: one hides, one lies, one is behin
   try {
     const whole = r.owner(me).total; assert.ok(whole > 100, 'more than a page')
     const get = async u => { const x = await (await fetch(u.replace(/^(hides|lies|down)/, at(a)))).json(); if (u.startsWith('down')) throw new Error('down'); if (u.startsWith('lies')) x.stickers[0].number++
-      if (u.startsWith('hides')) { const few = x.stickers.slice(1); x.stickers = few; x.collections = []; x.proof = hex(r.view.tree.proof(few.map(q => S.badgeKey(S.bytes(q.id), q.number))))} return x }
+      if (u.startsWith('hides')) { const few = x.stickers.slice(1); x.stickers = few; x.collections = []; x.proof = few.length ? hex(r.view.tree.proof(few.map(q => S.badgeKey(S.bytes(q.id), q.number)))) : '0x' } return x }
     const some = await ask(['hides'], me, live, get); assert.ok(some.stickers.length < whole, 'one reader can keep a sticker back')
     const all = await ask(['hides', 'lies', 'down', at(b), at(a)], me, live, get); assert.equal(all.stickers.length, whole); assert.deepEqual(all.readers.map(x => x.ok), [true, false, false, false, true]); assert.match(all.readers[3].why, /another moment/)
     await assert.rejects(ask(['lies', 'down'], me, live, get), /no reader/)
