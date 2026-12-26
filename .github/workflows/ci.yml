@@ -69,6 +69,24 @@ jobs:
       - name: the event example
         run: cd devnet && node --test examples/event.test.mjs
 
+  cookbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd devnet && npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium
+      - name: a node of its own
+        run: |
+          npm install -g --no-audit --no-fund @offckb/cli@0.4.6
+          nohup offckb node > /tmp/node.log 2>&1 &
+          for i in $(seq 60); do curl -sf -H 'content-type: application/json' -d '{"id":1,"jsonrpc":"2.0","method":"get_tip_block_number","params":[]}' http://127.0.0.1:8114 && exit 0; sleep 2; done
+          cat /tmp/node.log; exit 1
+      - name: every recipe, as written
+        run: cd devnet && node --test examples/cookbook.test.mjs
+
   oldest-ccc:
     runs-on: ubuntu-24.04
     timeout-minutes: 45

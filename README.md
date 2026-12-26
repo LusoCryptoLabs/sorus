@@ -22,6 +22,9 @@ await sorus.give(anaSigner, made.collection, 1, joao).send() // it changes hands
 only a passkey, and each of its blocks is run by a test. [`event.mjs`](devnet/examples/event.mjs) is a whole example: people
 open a link, touch the fingerprint reader and get the badge of an event, with no wallet.
 
+The [cookbook](docs/cookbook/README.md) has ten recipes: pictures made of layers, parts or pieces, traits, attendance, tickets and
+certificates.
+
 ## How it works
 
 An object has no cell of its own. One shared cell, a shard, holds the root of a sparse Merkle tree with every
@@ -55,6 +58,7 @@ Section 10 of `SPEC.md` has the rest.
 | Path | |
 |---|---|
 | [`docs/GUIDE.md`](docs/GUIDE.md) | making, giving, selling and proving badges |
+| [`docs/cookbook`](docs/cookbook/README.md) | ten recipes, with their code and pictures |
 | [`docs/READER.md`](docs/READER.md) | a server for apps with many users, whose answers are checked |
 | [`docs/CHECKS.md`](docs/CHECKS.md) | what was tested, how, and the numbers |
 | `SPEC.md`, `vectors/` | for another implementation: the rules, and transactions with their results |
@@ -88,7 +92,7 @@ They take about ten minutes, one file at a time. The others, also in `devnet`:
 | Tests | They need |
 |---|---|
 | `sdk/crowd.test.mjs` | the local node: the gatherer, and a collection over three shards |
-| `sdk/guide.test.mjs`, `examples/event.test.mjs` | the local node, and `PLAYWRIGHT=<path to playwright>` for a browser |
+| `sdk/guide.test.mjs`, `examples/event.test.mjs`, `examples/cookbook.test.mjs` | the local node, and `PLAYWRIGHT=<path to playwright>` for a browser |
 | `reader/reader.test.mjs`, `shard/gather.test.mjs`, `app/gate.test.mjs`, `app/year.test.mjs` | nothing |
 | `shard/smt.test.mjs`, `app/prove.test.mjs`, `app/verify.test.mjs` | `SMT_TOOL=<path>`, the binary `cargo build --release` gives in `tools/smt-tool` |
 | `app/server.test.mjs` | the network: it reads testnet |
