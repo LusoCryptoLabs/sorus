@@ -6,6 +6,7 @@ Issues and pull requests are welcome. For something large, open an issue first, 
 - A change to the package comes with a test in `devnet/sdk/local.test.mjs`, or in
   `crowd.test.mjs` for the gatherer and for several shards. A block added to `docs/GUIDE.md` runs in
   `devnet/sdk/guide.test.mjs` as it is written.
+- A recipe is a page in `docs/cookbook`, with a check of what it does in `devnet/examples/cookbook.test.mjs`.
 - Commit subjects look like `fix(sdk): wait for the shard's turn`.
 
 How to build and test is in the [README](README.md#build-and-test). Another implementation, in any language, is very

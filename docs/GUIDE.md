@@ -1,7 +1,7 @@
 # Guide
 
 From nothing to a collection people can hold, on the CKB testnet. Every block below runs in this order in
-`devnet/sdk/guide.test.mjs`.
+`devnet/sdk/guide.test.mjs`. The [cookbook](cookbook/README.md) has recipes for pictures, attendance, tickets and certificates.
 
 You need Node 22 or newer, or any bundler for the browser.
 
