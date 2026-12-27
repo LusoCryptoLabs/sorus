@@ -64,7 +64,7 @@ const art = name => ({ type: 'image/webp', data: readFileSync(`docs/cookbook/art
 function of [section 6 of the guide](../GUIDE.md#6-an-owner-with-only-a-passkey). The functions that use a canvas need a
 browser, and the rest runs in Node too.
 
-Sorus is on testnet only, wallets do not show these badges yet, and what you write is public for ever. The
-[guide](../GUIDE.md) has the rest.
+Sorus is on testnet only, and what you write is public for ever. The Cellula testnet wallet shows the badges of
+the shard the package uses by default. The [guide](../GUIDE.md) has the rest.
 
 The drawings in `art/` are part of this repository and have its licence.
