@@ -1,6 +1,6 @@
 # Cookbook
 
-Ten small recipes for `ckb-sorus`. Each page is a whole thing to copy, and every block is run as it is written by
+Eleven small recipes for `ckb-sorus`. Each page is a whole thing to copy, and every block is run as it is written by
 `devnet/examples/cookbook.test.mjs`. The pictures below came out of that run, on a local node.
 
 **Pictures**
@@ -30,6 +30,17 @@ Ten small recipes for `ckb-sorus`. Each page is a whole thing to copy, and every
 | [8. Who was there](08-attendance.md) | proof of attendance, and what it opens later |
 | [9. A ticket and a door](09-ticket.md) | cancel, move, and let in once |
 | [10. A certificate](10-certificate.md) | a document anyone can check |
+| [11. A watch and its papers](11-object.md) | a certificate that goes with the thing when it is sold |
+
+## Is it the right tool
+
+| You have | Use |
+|---|---|
+| many things, each with one owner: badges, tickets, diplomas, warranties, certificates of objects | Sorus |
+| shares of one thing, or any amount that is divided | a token, with [xUDT](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) |
+| something only approved people may hold | an xUDT with a rule of its own. A Sorus badge goes to anybody, or it is `bound` and stays |
+| one precious piece, or one that other scripts must hold, as for a loan | a [Spore](https://github.com/sporeprotocol), which has its own cell |
+| something private | a hash here, and the document with its owner |
 
 ## Which one for a picture
 

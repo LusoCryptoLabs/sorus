@@ -96,6 +96,10 @@ const checks = {
     assert.deepEqual((await sorus.badgesIn(concert.collection)).map(b => b.state), ['live', 'live', 'revoked']); assert.equal((await sorus.badge(concert.collection, 1)).owner, await sorus.owner(joao)); await assert.rejects(sorus.give(joaoSigner, concert.collection, 1, ana).check(), e => e.code === 'bound')
   },
   10: async ({ good, changed, afterwards, isGood, proof, diploma, course }) => { assert.deepEqual([good, changed, afterwards], [true, false, false]); assert.equal(isGood(diploma, proof, await sorus.root(), course.collection), false) },
+  11: async ({ before, forged, after, cancelled, watches, holder, papers }) => {
+    assert.deepEqual([before, forged, after, cancelled], [await sorus.owner(ana), null, await sorus.owner(joao), null]); assert.equal(await holder(papers, 2), null)
+    assert.equal((await sorus.badge(watches.collection, 1)).state, 'revoked'); await assert.rejects(sorus.give(joaoSigner, watches.collection, 1, ana).check(), /revoked/)
+  },
 }
 
 test('every page is on the list and has a check, and the links lead somewhere', () => {
