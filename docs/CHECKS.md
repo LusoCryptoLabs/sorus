@@ -18,7 +18,8 @@ On the bytes in `bin/`, 2026-12-22 to 24:
   on siblings of section 15.
 - Eight reviews, each from another angle. What they found is fixed, with a test, or written in section 10.
 - On a local node: every action and its refusals (`devnet/shard/cycle.mjs`), and a thousand people without
-  CKB at once, 959 good transfers done in 5 blocks and 41 bad ones refused (`devnet/shard/crowd.mjs`).
+  CKB at once, on 8, 2 and 1 shards, with the block limits of mainnet (2026-12-27): 959 good transfers done in 4, 11 and
+  47 blocks, and 41 bad ones refused each time (`devnet/shard/crowd.mjs`).
 
 Most cycles seen in one transaction: 1.6 billion, for 32 issues of 32 committed badges. A node puts one
 above 70 million in a slower queue (section 11).

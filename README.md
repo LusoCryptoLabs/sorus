@@ -44,17 +44,20 @@ owns what from a CKB node.
 ## A crowd at once
 
 A shard is one cell, so people take turns on it. A collection can use several. We ran a thousand people with no CKB
-of their own against a local node on 2026-12-27, the same crowd on eight shards and on two:
+of their own against a local node on 2026-12-27, with the block limits of mainnet and testnet: 3.5 billion cycles and
+597,000 bytes. The same crowd, three times:
 
-| | 8 shards | 2 shards |
-|---|---|---|
-| CKB locked, for everyone | 1,376 | 344 |
-| 1,000 badges given | 32 transactions, 1 block | 32 transactions, 1 block |
-| 959 badges passed on, all signed at the same moment | 48 transactions, 4 blocks | 43 transactions, 20 blocks |
-| 41 bad requests mixed in | all refused | all refused |
+| | 8 shards | 2 shards | 1 shard |
+|---|---|---|---|
+| CKB locked, for everyone | 1,376 | 344 | 172 |
+| 1,000 badges given | 1 block | 1 block | 25 blocks |
+| 959 badges passed on, all signed at the same moment | 4 blocks | 11 blocks | 47 blocks |
+| 41 bad requests mixed in | all refused | all refused | all refused |
 
-It was a node of our own with no other traffic. A public network is slower and shared, and we have not run this there yet.
+It was a node of our own with no other traffic. A public network is shared, and we have not run this there yet.
 To repeat it, with `offckb node` in another shell: `cd devnet/shard && PEOPLE=1000 LANES=8 node crowd.mjs`.
+offckb allows 10 billion cycles in a block, so set `max_block_cycles = 3_500_000_000` in the chain spec of its node
+before the first start.
 
 ## What it does not do
 
