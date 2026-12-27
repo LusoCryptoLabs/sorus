@@ -41,6 +41,21 @@ owns what from a CKB node.
 
 [SPEC.md](SPEC.md) has the format, the rules and the error codes.
 
+## A crowd at once
+
+A shard is one cell, so people take turns on it. A collection can use several. We ran a thousand people with no CKB
+of their own against a local node on 2026-12-27, the same crowd on eight shards and on two:
+
+| | 8 shards | 2 shards |
+|---|---|---|
+| CKB locked, for everyone | 1,376 | 344 |
+| 1,000 badges given | 32 transactions, 1 block | 32 transactions, 1 block |
+| 959 badges passed on, all signed at the same moment | 48 transactions, 4 blocks | 43 transactions, 20 blocks |
+| 41 bad requests mixed in | all refused | all refused |
+
+It was a node of our own with no other traffic. A public network is slower and shared, and we have not run this there yet.
+To repeat it, with `offckb node` in another shell: `cd devnet/shard && PEOPLE=1000 LANES=8 node crowd.mjs`.
+
 ## What it does not do
 
 - It is on testnet, not on mainnet, and testnet data can be replaced at any time.
