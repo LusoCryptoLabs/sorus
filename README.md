@@ -22,7 +22,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send() // it changes hands
 only a passkey, and each of its blocks is run by a test. [`event.mjs`](devnet/examples/event.mjs) is a whole example: people
 open a link, touch the fingerprint reader and get the badge of an event, with no wallet.
 
-The [cookbook](docs/cookbook/README.md) has ten recipes: pictures made of layers, parts or pieces, traits, attendance, tickets and
+The [cookbook](docs/cookbook/README.md) has eleven recipes: pictures made of layers, parts or pieces, traits, attendance, tickets and
 certificates.
 
 ## How it works
@@ -57,7 +57,7 @@ Section 10 of `SPEC.md` has the rest.
 | Path | |
 |---|---|
 | [`docs/GUIDE.md`](docs/GUIDE.md) | making, giving, selling and proving badges |
-| [`docs/cookbook`](docs/cookbook/README.md) | ten recipes, with their code and pictures |
+| [`docs/cookbook`](docs/cookbook/README.md) | eleven recipes, with their code and pictures |
 | [`docs/READER.md`](docs/READER.md) | a server for apps with many users, whose answers are checked |
 | [`docs/CHECKS.md`](docs/CHECKS.md) | what was tested, how, and the numbers |
 | `SPEC.md`, `vectors/` | for another implementation: the rules, and transactions with their results |
