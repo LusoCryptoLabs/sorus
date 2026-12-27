@@ -45,7 +45,6 @@ owns what from a CKB node.
 
 - It is on testnet, not on mainnet, and testnet data can be replaced at any time.
 - A shard is one cell, so it takes few updates in a block. For a crowd the package has a gatherer, and collections over several shards.
-- Wallets and explorers do not show these badges yet.
 - Nothing written can be erased: owners, names and pictures are public for ever.
 - A name proves nothing. Anyone can make a collection called like yours, so apps keep a list of the ids they trust.
 - An object that must be a cell, to work with other scripts or to carry its own CKB, is better as a
