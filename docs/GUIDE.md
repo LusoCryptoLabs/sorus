@@ -237,8 +237,9 @@ a wallet cannot do it in one transaction, because an address signs no text.
 A passkey belongs to one site's domain, and a badge whose passkey is lost is lost, unless the collection
 is `recoverable`.
 
-`devnet/examples/event.mjs` has all of this together: a page behind a QR code, where people claim a badge with their phone
-and no wallet, and a server that gives them out up to 32 at a time.
+For most apps the badge should go to a wallet instead: its key works in every site, and the Cellula Wallet also shows the
+badge (on testnet). JoyID and the Cellula Wallet open with a fingerprint too, and need no CKB to receive. `devnet/examples/event.mjs` does this: a page
+behind a QR code, where people connect one of the two, and a server that gives badges out up to 32 at a time.
 
 ## 7. Prove a badge to somebody who does not trust you
 
