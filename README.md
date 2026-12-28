@@ -20,7 +20,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send() // it changes hands
 
 `signer` is any CCC signer. The [guide](docs/GUIDE.md) goes from an empty project to a collection, a sale and an owner with
 only a passkey, and each of its blocks is run by a test. [`event.mjs`](devnet/examples/event.mjs) is a whole example: people
-open a link, touch the fingerprint reader and get the badge of an event, with no wallet.
+open a link, connect a Cellula Wallet or JoyID and get the badge of an event, with no CKB.
 
 The [cookbook](docs/cookbook/README.md) has eleven recipes: pictures made of layers, parts or pieces, traits, attendance, tickets and
 certificates.

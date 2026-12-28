@@ -2,7 +2,7 @@
 
 A badge for each person who came, which stays with them, and something it opens later: a discount, a list, the next event.
 
-One collection for each event. People need no CKB and no wallet, only a phone:
+One collection for each event. People need no CKB: the badge goes to the address of their wallet, or to a passkey:
 
 ```js
 const january = await sorus.create(signer, {
@@ -43,4 +43,4 @@ const everybody = (await sorus.badgesIn(january.collection)).filter(b => b.state
 - `once` counts owners. Somebody with two phones can get two.
 - `everybody` has owners, which are hashes. You can give them badges. To send CKB you need an address, and a passkey has none.
 - If you only need a list of who came, with no owner and nothing later, the hash of the list in any transaction is simpler.
-- [`event.mjs`](../../devnet/examples/event.mjs) is a whole server for this: a page behind a QR code, and up to 32 people in each transaction.
+- [`event.mjs`](../../devnet/examples/event.mjs) is a whole server for this: a page behind a QR code where people connect a Cellula Wallet or JoyID, and up to 32 people in each transaction.
