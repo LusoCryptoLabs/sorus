@@ -1,6 +1,7 @@
 # Checks
 
-On the bytes in `bin/`, 2026-12-22 to 24:
+On the scripts as built before 2026-12-31, 2026-12-22 to 24. The source has not changed since; the final form is now
+built smaller, and what was run again on its bytes is in the next section.
 
 - 108 tests in the CKB-VM, each refusal with its exact code, with both scripts and with each alone, and 20
   of the guard's own. The upgradable form passes the same suites.
@@ -38,6 +39,22 @@ The package, on a local node, 2026-12-24 (`local.test.mjs`, `crowd.test.mjs` and
 - The first read of the testnet shard, 71 transactions: 2.6 to 4.2 seconds.
 
 These checks were made by one team.
+
+## The small build of the final form
+
+Since 2026-12-31 `bin/final` is built for size, with no change in the source: 113,872 bytes instead of 162,144, so about
+48,300 CKB less locked. A panic now stops the VM at once instead of leaving with a code. Run on these bytes:
+
+- the 108 tests of both scripts, with each alone too, and the 20 of the guard;
+- the generator of attacks: 10,010 attacks, no finding, and the ten rules broken on purpose, built the same way, all found;
+- the same transactions given to both builds, those of the tests, of a random model and spoiled ones, about 190,000 runs
+  of a script: none accepted by one and refused by the other. A build weakened on purpose was noticed. This was a review
+  that started without the earlier results;
+- the package's 26 tests, the gatherer's 5 and the event example on a local node;
+- the package's 26 tests on testnet, on cells of their own (`0x7aadf68587ce7fd23adff690770dffdd561672d5382da55da0cba10f19cad43b`).
+  One waits a fixed 15 seconds for a block, and passed there only when it waited for the block itself.
+
+Not run again: every rule turned off one at a time, the model, the long histories, and a passkey on a real phone.
 
 ## Testnet
 
