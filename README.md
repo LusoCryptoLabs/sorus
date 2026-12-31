@@ -86,7 +86,8 @@ Section 10 of `SPEC.md` has the rest.
 
 ## Build and test
 
-Rust as in `rust-toolchain.toml`, and `riscv64-unknown-elf-gcc`.
+Rust through rustup, as in `rust-toolchain.toml`, and `riscv64-unknown-elf-gcc`. `make build` also installs the
+nightly that the final form is built with: its bytes lock CKB, so it is built small (the comment in the `Makefile`).
 
 ```
 make test              # build, both scripts, each alone, the guard's own tests, the tree in Python

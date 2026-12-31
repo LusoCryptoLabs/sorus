@@ -1,4 +1,4 @@
-# Builds and checks. Needs Rust (rust-toolchain.toml) and riscv64-unknown-elf-gcc.
+# Builds and checks. Needs Rust through rustup (rust-toolchain.toml, and the nightly below) and riscv64-unknown-elf-gcc.
 # bin/ holds the reference binaries: the bytes that checksums.txt names. A build gives those bytes
 # only in the container of Dockerfile.repro, because the C compiler's version and the cargo
 # home's path end up in the binary.
@@ -8,11 +8,21 @@ REF := $(CURDIR)/bin
 TESTS := cd contracts/tests && cargo test --release --locked
 UPG := SHARD_UPGRADABLE=1 SHARD_TYPE=$(C)/type/target-upg/$(T)/badge-shard SHARD_GUARD=$(C)/guard/target-upg/$(T)/badge-guard
 
-build:
-	cd contracts/type && cargo build --release --locked
-	cd contracts/guard && cargo build --release --locked
+# The final form is built small, because every byte on chain locks 1 CKB: core built for size, a panic
+# that stops the VM at once and carries no text, and contracts/small.ld. The source is the same.
+NIGHTLY := nightly-2026-10-26
+SMALL := RUSTFLAGS="-C target-feature=-a,+forced-atomics,+zba,+zbb -C link-arg=-T$(C)/small.ld -C link-arg=-zmax-page-size=4096 \
+  -C link-arg=--no-eh-frame-hdr -Zunstable-options -Cpanic=immediate-abort" \
+  cargo +$(NIGHTLY) build --release --locked -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem
 
-# The testnet form: scripts named by type id. Kept apart in target-upg.
+build:
+	test -d "$$(rustc +$(NIGHTLY) --print sysroot 2>/dev/null)/lib/rustlib/src" || \
+	  rustup toolchain install $(NIGHTLY) --profile minimal --component rust-src --target riscv64imac-unknown-none-elf
+	cd contracts/type && $(SMALL)
+	cd contracts/guard && $(SMALL)
+	sh scripts/no_ebreak.sh contracts/type/target/$(T)/badge-shard contracts/guard/target/$(T)/badge-guard
+
+# The testnet form: scripts named by type id, built the plain way. Kept apart in target-upg.
 build-upgradable:
 	cd contracts/type && cargo build --release --locked --features upgradable --target-dir target-upg
 	cd contracts/guard && cargo build --release --locked --features upgradable --target-dir target-upg
