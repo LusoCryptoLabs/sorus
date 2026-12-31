@@ -52,9 +52,14 @@ Since 2026-12-31 `bin/final` is built for size, with no change in the source: 11
   that started without the earlier results;
 - the package's 26 tests, the gatherer's 5 and the event example on a local node;
 - the package's 26 tests on testnet, on cells of their own (`0x7aadf68587ce7fd23adff690770dffdd561672d5382da55da0cba10f19cad43b`).
-  One waits a fixed 15 seconds for a block, and passed there only when it waited for the block itself.
+  One waits a fixed 15 seconds for a block, and passed there only when it waited for the block itself;
+- every rule turned off, one at a time, each script built the same way: 159 in the type and 165 in the guard, with the same
+  result as above, 319 noticed by a test and 5 refused by another rule;
+- the model written from `SPEC.md` alone: 371,539 transactions, no difference from either script;
+- the long histories: 2,000 of them, about 452,000 transactions, no difference from the ledger. Sixteen scripts broken on
+  purpose, built the same way, were all noticed.
 
-Not run again: every rule turned off one at a time, the model, the long histories, and a passkey on a real phone.
+Not run again: a passkey on a real phone.
 
 ## Testnet
 
