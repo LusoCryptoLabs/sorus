@@ -22,8 +22,9 @@ export const unsigned = (e, x = explain(e)) => (x.code === 'node' && !NET.test(x
 export function explain(e, deps = []) {
   if (e instanceof SorusError) return e
   const m = String(e?.message ?? e), n = /error code (-?\d+)/.exec(m)?.[1]
-  if (/TransactionFailedToResolve|Unknown\(OutPoint|\bDead\b/.test(m) && deps.some(d => { const h = d.outPoint?.txHash?.slice(2); return h && m.includes(h) }))
+  if (/TransactionFailedToResolve|Unknown\(OutPoint|\bDead\b/.test(m) && deps.some(d => { const h = !d.type && d.outPoint?.txHash?.slice(2); return h && m.includes(h) }))
     return new SorusError('outdated', 'the scripts this version of sorus knows are no longer on this chain: update the package', { cause: e })
+  if (m === 'script not found') return new SorusError('outdated', 'the scripts of this shard are no longer on the chain this client reads', { cause: e })
   if (n) return new SorusError('script', `the scripts refused it, error code ${n} ${SAYS[n] ? `(${SAYS[n]})` : 'of SPEC.md, section 14'}`, { cause: e, script: Number(n) })
   if (m === 'shard not found') return new SorusError('not-found', 'this shard is not on the chain this client reads', { cause: e })
   if (/Insufficient CKB/i.test(m)) return new SorusError('funds', `not enough CKB. A wallet that acts keeps a cell of at least 61 CKB for its change. ${m}`, { cause: e })

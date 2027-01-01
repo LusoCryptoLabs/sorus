@@ -9,6 +9,7 @@ import { secp256k1 } from '@noble/curves/secp256k1.js'
 import { sha256 } from '@noble/hashes/sha2.js'
 import * as S from './shard.mjs'
 import { follow } from './read.mjs'
+import { codeDeps } from './code.mjs'
 
 const { act, hex, bytes, ZERO, H } = S, eq = S.same, sleep = ms => new Promise(r => setTimeout(r, ms))
 const MAX = 32, FREE_HEAT = 16, PENDING = 20 // the node keeps at most 25 unconfirmed in a row
@@ -135,7 +136,7 @@ export class Gatherer {
     l.queue = left; if (!list.length) return false
     v.heat = heat; const payload = ccc.bytesConcat(S.u16(list.length), ...fields, start.tree.proof(keys)), shardOut = { lock: l.guard, type: l.type, capacity: l.now.capacity }
     const tx = ccc.Transaction.from({ inputs: [{ previousOutput: l.now.out, since: rest ? 0x80n << 56n | BigInt(rest) : 0n, cellOutput: shardOut, outputData: '0x' }, { previousOutput: l.fee.out, cellOutput: { lock: this.lock, capacity: l.fee.capacity }, outputData: '0x' }], outputs: [shardOut, { lock: this.lock, capacity: l.fee.capacity }], outputsData: [S.cellData(v.tree.root(), heat), '0x'], headerDeps: timed ? [l.sure.header.hash] : [], witnesses: [ccc.WitnessArgs.from({ outputType: hex(payload) }).toBytes(), ccc.WitnessArgs.from({ lock: '0x' + '00'.repeat(65) }).toBytes()] })
-    tx.addCellDeps(...this.secp, ...this.deps); const fee = BigInt(Math.ceil(Math.max(tx.toBytes().length + 4, cycles * WEIGHT))) * 11n / 10n // 1100 shannons per KB of weight
+    this.code ??= await codeDeps(this.client, this.deps); tx.addCellDeps(...this.secp, ...this.code); const fee = BigInt(Math.ceil(Math.max(tx.toBytes().length + 4, cycles * WEIGHT))) * 11n / 10n // 1100 shannons per KB of weight
     tx.outputs[1].capacity -= fee
     try {
       const done = await this.payer.signOnlyTransaction(tx), hash = done.hash(); for (const q of list) (q.sent ??= []).push({ hash, number: q.number }) // before it goes: the answer may be lost
@@ -147,7 +148,7 @@ export class Gatherer {
       if (code) { // one of these is bad in a way only the scripts see: halve until it is alone
         this.stats.refusedByNode++; if (list.length === 1) { l.queue.shift(); this.#refuse(list[0].t, `the scripts refuse it (code ${code})`); l.limit = MAX } else l.limit = Math.ceil(list.length / 2); return true
       }
-      this.stats.resyncs++; this.onEvent('resync', { lane: l.n, why: why.slice(0, 160) }); await sleep(700); await this.sync(l); return false // someone else used the cell
+      this.code = null; this.stats.resyncs++; this.onEvent('resync', { lane: l.n, why: why.slice(0, 160) }); await sleep(700); await this.sync(l); return false // someone else used the cell
     }
   }
   /** Whether the node's index still has the shard's cell that `p` spent: what is read from it would be old. */

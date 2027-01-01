@@ -3,6 +3,7 @@
 import { ccc } from '@ckb-ccc/core'
 import * as S from './shard.mjs'
 import { follow } from './read.mjs'
+import { codeDeps } from './code.mjs'
 
 const { hex, bytes } = S, name = (id, n) => hex(id) + ':' + n
 export class Live {
@@ -43,7 +44,7 @@ export class Live {
       // with the cell it spends, so a page does not fetch the whole transaction that made it
       input: { previousOutput: { txHash: r.tip, index: r.index }, cellOutput: { lock: r.lock, type: this.type, capacity: r.capacity.toString() }, outputData: S.cellData(r.view.tree.root(), r.view.heat) }, since: (0x80n << 56n | BigInt(rest)).toString(),
       output: { lock: r.lock, type: this.type, capacity: (r.capacity + toll).toString() }, data: S.cellData(next.root(), heat),
-      action: hex(ccc.bytesConcat(a.fields, proof)), deps: this.deps, headers: timed ? [r.header.hash] : [], pay: pay.map(p => ({ lock: p.lock, amount: p.amount.toString() })), toll: toll.toString(),
+      action: hex(ccc.bytesConcat(a.fields, proof)), deps: await codeDeps(this.client, this.deps), headers: timed ? [r.header.hash] : [], pay: pay.map(p => ({ lock: p.lock, amount: p.amount.toString() })), toll: toll.toString(),
     }
   }
 }

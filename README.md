@@ -37,7 +37,7 @@ owns what from a CKB node.
   whoever sends it cannot change it.
 - A collection's cap, royalty and powers over its badges are fixed when it is made.
 - There is no admin and no fee to us. In the final form the scripts are named by their hash and cannot change.
-  On testnet we can still replace them.
+  On testnet we can still replace them, and the package finds them where they are.
 
 [SPEC.md](SPEC.md) has the format, the rules and the error codes.
 
