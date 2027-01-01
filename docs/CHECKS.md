@@ -64,7 +64,9 @@ Since 2026-12-31 `bin/final` is built for size, with no change in the source: 11
 ## Testnet
 
 The upgradable form is on testnet since 2026-12-22, with its cells in `devnet/shard/testnet-v3.json`:
-84918 and 77478 CKB for the two code cells, once for everybody, and 172 CKB for each shard.
+59526 and 54598 CKB for the two code cells, once for everybody, and 172 CKB for each shard. Until
+2027-01-01 they held larger builds of the same source (84918 and 77478 CKB), replaced in place in
+`0x1398d749898d0b679ad099d8a1c4cd7bd963be906414fbe2e974cdcd6c1976a6`.
 
 - `trial.mjs` and `trial-more.mjs` made 28 transactions that cover every action, and had a node run
   24 more that must be refused, each stopped with its own code.
