@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+The package finds the testnet scripts by their type id. Until now it had their cells written in it, and would
+have stopped when they were replaced.
+
 ## 0.1.2
 
 A transaction the scripts refuse when it is sent now says so, with its code. Until now the error said
