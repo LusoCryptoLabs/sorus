@@ -57,9 +57,9 @@ Since 2026-12-31 `bin/final` is built for size, with no change in the source: 11
   result as above, 319 noticed by a test and 5 refused by another rule;
 - the model written from `SPEC.md` alone: 371,539 transactions, no difference from either script;
 - the long histories: 2,000 of them, about 452,000 transactions, no difference from the ledger. Sixteen scripts broken on
-  purpose, built the same way, were all noticed.
-
-Not run again: a passkey on a real phone.
+  purpose, built the same way, were all noticed;
+- on 2027-01-01, on testnet, a passkey on a phone (JoyID) gave a badge by signing the text, in
+  `0x1650abaa9d3097501641a56be37e23ad1018a67e5c542debd7d8f4aa41a7ad1e`. The same signature with another receiver was refused (43).
 
 ## Testnet
 
