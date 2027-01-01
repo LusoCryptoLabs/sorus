@@ -64,6 +64,8 @@ jobs:
         run: cd devnet && node --test sdk/local.test.mjs
       - name: the gatherer, and a collection over several shards
         run: cd devnet && node --test sdk/crowd.test.mjs
+      - name: scripts replaced in place, with an app running
+        run: cd devnet && node --test sdk/replaced.test.mjs
       - name: the guide, as written
         run: cd devnet && node --test sdk/guide.test.mjs
       - name: the event example

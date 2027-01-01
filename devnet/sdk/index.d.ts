@@ -97,12 +97,16 @@ export type Reader = { url: string; ok: boolean; why?: string }
 export type RawState = { badge(id: ccc.HexLike, number: number): any; collection(id: ccc.HexLike): any; /** The time of the shard's last block, in seconds. */ time: number }
 export type RawPlan = { acts: unknown[]; pay?: { lock: ccc.ScriptLike; amount: bigint }[]; /** True when an action looks at the clock: a text with a limit, a price that falls. */ timed?: boolean; files?: Uint8Array[]; out?: object }
 
+/** A cell that holds a script. With `type`, the type script of that cell, it is looked up each time, so a script replaced
+ *  in place is found where it is. Without it the out point is used as it is. */
+export type CodeDep = ccc.CellDepLike & { type?: ccc.ScriptLike }
+
 export declare class Sorus {
-  constructor(options: { client: ccc.Client; shard: ccc.ScriptLike; deps: ccc.CellDepLike[] })
+  constructor(options: { client: ccc.Client; shard: ccc.ScriptLike; deps: CodeDep[] })
   static testnet(client?: ccc.Client): Sorus
   readonly client: ccc.Client
   readonly shard: ccc.Hex
-  readonly deps: ccc.CellDepLike[]
+  readonly deps: CodeDep[]
   owner(owner: Owner): Promise<ccc.Hex>
   collections(organizer?: Owner): Promise<Collection[]>
   collection(id: ccc.HexLike): Promise<Collection | null>
@@ -156,11 +160,11 @@ type SendOptions = Parameters<Draft['send']>[0]
  *  numbers go round the shards. */
 export declare class Lanes {
   /** The shards always in the same order. */
-  constructor(options: { client: ccc.Client; shards: ccc.ScriptLike[]; deps: ccc.CellDepLike[] })
+  constructor(options: { client: ccc.Client; shards: ccc.ScriptLike[]; deps: CodeDep[] })
   /** Finds the other shards of a collection from one of them. */
   static of(sorus: Sorus, id: ccc.HexLike): Promise<Lanes>
   readonly client: ccc.Client
-  readonly deps: ccc.CellDepLike[]
+  readonly deps: CodeDep[]
   readonly shards: ccc.Script[]
   /** The Sorus of each shard. */
   readonly lanes: Sorus[]

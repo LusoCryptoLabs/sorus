@@ -7,6 +7,7 @@ import { secp256k1 } from '@noble/curves/secp256k1.js'
 import { sha256 } from '@noble/hashes/sha2.js'
 import * as S from '../shard/shard.mjs'
 import { Live, toTx, payments } from '../shard/live.mjs'
+import { codeDeps } from '../shard/code.mjs'
 import { ask as askReaders, check } from '../reader/check.mjs'
 import { SorusError, explain, unsigned, LOST, NET } from './errors.mjs'
 import { auth, bytes32, ckb, facing, idOf, no, numberOf, one, only, pairs, priceOf, signing } from './texts.mjs'
@@ -30,7 +31,8 @@ export function passkeyOwner(publicKey) { const pub = bytes(ccc.hexFrom(publicKe
 export function keyOwner(publicKey) { const pub = bytes(ccc.hexFrom(publicKey)); if (pub.length !== 33) no('input', 'a CKB key is 33 bytes, compressed'); return hex(S.keyOwner(bytes(ccc.hashCkb(pub)).slice(0, 20), 0)) }
 
 export class Sorus {
-  /** `shard` is the type script of a shard and `deps` the cell deps of its scripts. */
+  /** `shard` is the type script of a shard and `deps` the cell deps of its scripts. A dep with the `type` of its cell is
+   *  looked up each time, so a script replaced in place is found where it is. */
   constructor({ client, shard, deps }) { this.client = client; this.deps = deps; this.live = new Live(client, shard, deps); this.shard = hex(this.live.id); this.turns = Promise.resolve() }
   /** The public testnet shard. Anyone can make a collection there. */
   static testnet(client = new ccc.ClientPublicTestnet({ url: 'https://testnet.ckb.dev/' })) { return new Sorus({ client, shard: testnet.shard, deps: testnet.deps }) }
@@ -176,7 +178,7 @@ export class Sorus {
   async createShard(signer) {
     signs(signer); try {
       const cell = await this.#cell(), { args } = this.live.type, tx = ccc.Transaction.from({ outputs: [{ lock: cell.cellOutput.lock, type: this.live.type.clone() }], outputsData: [S.cellData(ZERO, 0)] })
-      tx.addCellDeps(...this.deps); await tx.completeInputsByCapacity(signer)
+      tx.addCellDeps(...await codeDeps(this.client, this.deps)); await tx.completeInputsByCapacity(signer)
       tx.outputs[0].type.args = ccc.hashTypeId(tx.inputs[0], 0) + args.slice(66); await tx.completeFeeBy(signer, RATE)
       const { type } = tx.outputs[0], hash = await signer.sendTransaction(tx); await this.client.waitTransaction(hash, 0, 300000)
       const s = new Sorus({ client: this.client, shard: type, deps: this.deps }); for (let n = 0; n < 60; n++) try { await s.root(); break } catch { await pause(500) } // a node says so before its index has it

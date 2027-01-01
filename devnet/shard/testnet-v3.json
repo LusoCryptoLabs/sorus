@@ -22,14 +22,24 @@
     "txHash": "0x13a7127bb060870fae2fe975fa1a015042f1729853902be06ba3594f77915265",
     "index": 0
    },
-   "depType": "code"
+   "depType": "code",
+   "type": {
+    "codeHash": "0x00000000000000000000000000000000000000000000000000545950455f4944",
+    "hashType": "type",
+    "args": "0xea3db5f2748f8f53da3e6ba3d81307787eff18b0e576fe99d04222901575c3d9"
+   }
   },
   {
    "outPoint": {
     "txHash": "0xa32f9c3898280a5a80bfcd7afbc3fd94ac08fd5fdf1d4dbd93122c277bda2b9f",
     "index": 0
    },
-   "depType": "code"
+   "depType": "code",
+   "type": {
+    "codeHash": "0x00000000000000000000000000000000000000000000000000545950455f4944",
+    "hashType": "type",
+    "args": "0x7336947eb163eb7a64f7b81fd2b88b331bd8750bff1aef13d11feb83ed786cc5"
+   }
   },
   {
    "outPoint": {
