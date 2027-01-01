@@ -8,24 +8,27 @@ REF := $(CURDIR)/bin
 TESTS := cd contracts/tests && cargo test --release --locked
 UPG := SHARD_UPGRADABLE=1 SHARD_TYPE=$(C)/type/target-upg/$(T)/badge-shard SHARD_GUARD=$(C)/guard/target-upg/$(T)/badge-guard
 
-# The final form is built small, because every byte on chain locks 1 CKB: core built for size, a panic
+# Both forms are built small, because every byte on chain locks 1 CKB: core built for size, a panic
 # that stops the VM at once and carries no text, and contracts/small.ld. The source is the same.
 NIGHTLY := nightly-2026-10-26
 SMALL := RUSTFLAGS="-C target-feature=-a,+forced-atomics,+zba,+zbb -C link-arg=-T$(C)/small.ld -C link-arg=-zmax-page-size=4096 \
   -C link-arg=--no-eh-frame-hdr -Zunstable-options -Cpanic=immediate-abort" \
   cargo +$(NIGHTLY) build --release --locked -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem
 
-build:
+nightly:
 	test -d "$$(rustc +$(NIGHTLY) --print sysroot 2>/dev/null)/lib/rustlib/src" || \
 	  rustup toolchain install $(NIGHTLY) --profile minimal --component rust-src --target riscv64imac-unknown-none-elf
+
+build: nightly
 	cd contracts/type && $(SMALL)
 	cd contracts/guard && $(SMALL)
 	sh scripts/no_ebreak.sh contracts/type/target/$(T)/badge-shard contracts/guard/target/$(T)/badge-guard
 
-# The testnet form: scripts named by type id, built the plain way. Kept apart in target-upg.
-build-upgradable:
-	cd contracts/type && cargo build --release --locked --features upgradable --target-dir target-upg
-	cd contracts/guard && cargo build --release --locked --features upgradable --target-dir target-upg
+# The testnet form: scripts named by type id. Kept apart in target-upg.
+build-upgradable: nightly
+	cd contracts/type && $(SMALL) --features upgradable --target-dir target-upg
+	cd contracts/guard && $(SMALL) --features upgradable --target-dir target-upg
+	sh scripts/no_ebreak.sh contracts/type/target-upg/$(T)/badge-shard contracts/guard/target-upg/$(T)/badge-guard
 
 # This tree's build: both scripts on every transaction, then each alone with a stand-in for the
 # other, then the guard's own tests, and the tree of the vectors in Python. The vectors always run on bin/final.
@@ -54,4 +57,4 @@ same: build build-upgradable
 	cmp contracts/guard/target-upg/$(T)/badge-guard bin/upgradable/badge-guard
 	@echo the four builds match bin/
 
-.PHONY: build build-upgradable test test-upgradable test-reference same
+.PHONY: nightly build build-upgradable test test-upgradable test-reference same

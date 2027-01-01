@@ -10,8 +10,8 @@ import * as S from './shard.mjs'
 const { hex, ZERO } = S, SEND = process.env.SEND === '1', here = p => new URL(p, import.meta.url), STATE = here('./testnet-v3.json')
 // the bytes the suite and ckb-adversary ran on
 const BINS = {
-  type: ['../../bin/upgradable/badge-shard', 'e42d6fe07be3a230b4c617a43b12033b290326c884711df558b1f4e8a71ae726'],
-  guard: ['../../bin/upgradable/badge-guard', 'a9e31273637591376c6e3b1f636f2032fe6366f40981cab12cbfcf9335b15397'],
+  type: ['../../bin/upgradable/badge-shard', 'b936a8998f58da541547f4fdd9fd12112d547a14f36125eaa7f8074030114fb9'],
+  guard: ['../../bin/upgradable/badge-guard', '6f569b6446a1d3ef323b4b6a3c7785365cdfb49f667339d1252874d288ad53c7'],
 }
 const TYPE_ID = '0x00000000000000000000000000000000000000000000000000545950455f4944', EMPTY = '0x' + '00'.repeat(32)
 // ckb-auth and auth_libecc, already on testnet; their bytes are checked below
